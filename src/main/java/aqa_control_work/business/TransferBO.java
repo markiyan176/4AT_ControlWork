@@ -31,12 +31,11 @@ public class TransferBO {
         elementWrapper.click(transferPage.getLoginBtn());
     }
 
-    // ЗМІНА: Метод тепер повертає boolean (true/false)
+
     public boolean processTransferAndVerify(TransferData data) throws InterruptedException {
-        // --- КРОК 1: Зберігаємо баланси ДО переказу ---
         elementWrapper.click(transferPage.getAccountsOverviewBtn());
 
-        // Чекаємо, поки з'явиться перший елемент таблиці
+
         WebElement firstNumber = wait.until(ExpectedConditions.visibilityOf(transferPage.getfirstNumber()));
         String firstAccountNum = firstNumber.getText().trim();
         double initialFirstBill = elementWrapper.getNumericText(transferPage.getfirstBill());
@@ -45,7 +44,7 @@ public class TransferBO {
         String secondAccountNum = secondNumber.getText().trim();
         double initialSecondBill = elementWrapper.getNumericText(transferPage.getsecondBill());
 
-        // --- КРОК 2: Виконуємо переказ ---
+
         elementWrapper.click(transferPage.getTransferFunds());
         wait.until(ExpectedConditions.visibilityOf(transferPage.getAmount()));
         elementWrapper.type(transferPage.getAmount(), data.getValue());
@@ -62,20 +61,17 @@ public class TransferBO {
 
         elementWrapper.click(transferPage.getTransfer());
 
-        // --- КРОК 3: Отримуємо баланси ПІСЛЯ переказу ---
-        // 1. Клікаємо на огляд рахунків
+
         elementWrapper.click(transferPage.getAccountsOverviewBtn());
 
-        // !!! ВАЖЛИВЕ ВИПРАВЛЕННЯ ТУТ !!!
-        // Ми повинні почекати, поки елемент з балансом стане видимим після перезавантаження сторінки.
-        // Без цього wait Selenium шукає елемент у пустій таблиці або на старій сторінці.
+
         wait.until(ExpectedConditions.visibilityOf(transferPage.getfirstBill()));
 
-        // Тепер безпечно беремо текст
+
         double finalFirstBill = elementWrapper.getNumericText(transferPage.getfirstBill());
         double finalSecondBill = elementWrapper.getNumericText(transferPage.getsecondBill());
 
-        // --- КРОК 4: Логіка перевірки ---
+
         boolean isDebitCorrect = Math.abs(finalFirstBill - (initialFirstBill - transferAmount)) < 0.01;
         boolean isCreditCorrect = Math.abs(finalSecondBill - (initialSecondBill + transferAmount)) < 0.01;
 
