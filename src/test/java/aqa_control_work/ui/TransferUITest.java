@@ -34,13 +34,12 @@ public class TransferUITest {
     }
 
     @Test
-    public void fullLoginScenarioTest() throws InterruptedException {
+    public void fullTransferScenarioTest() throws InterruptedException {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
         TransferData validData = new TransferData("john", "demo", "100");
         transferBO.login(validData);
-        transferBO.processTransferAndVerify(validData);
-        Assert.assertTrue(transferBO.processTransferAndVerify(validData),
-                "Помилка! Баланси рахунків не оновилися коректно після переказу.");
+        boolean result = transferBO.processTransferAndVerify(validData);
+        Assert.assertTrue(result);
 
     }
 

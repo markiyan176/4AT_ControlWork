@@ -10,10 +10,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 public class LoginBO {
-    //todo
-    // 1. Verify invalid login
-    // 2. Verify user is loged in
-    // 3. Verify logout
 
     private WebDriver driver;
     private LoginPage loginPage;

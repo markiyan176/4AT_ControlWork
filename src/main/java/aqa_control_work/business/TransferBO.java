@@ -30,6 +30,7 @@ public class TransferBO {
         elementWrapper.type(transferPage.getPassword(), data.getPassword());
         elementWrapper.click(transferPage.getLoginBtn());
     }
+    
 
 
     public boolean processTransferAndVerify(TransferData data) throws InterruptedException {
