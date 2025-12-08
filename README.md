@@ -24,3 +24,13 @@ Steps:
 
 ---
 
+### Scenario 3: Add New Account
+Steps:
+1. Login
+2. Navigate to Open New Account
+3. Click Open New Account
+4. Receive the bill
+5. Navigate to Account Overview
+6. Verify the bill appears in the account
+
+
