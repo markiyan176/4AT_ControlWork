@@ -1,82 +1,59 @@
 package aqa_control_work.business;
 
-import aqa_control_work.core.WebElementWrapper;
-import aqa_control_work.pages.TransferPage;
 import aqa_control_work.data.TransferData;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.Select;
+import aqa_control_work.driver.DriverPool;
+import aqa_control_work.pages.TransferPage;
+import io.qameta.allure.Step;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
 public class TransferBO {
 
-    private WebDriver driver;
     private TransferPage transferPage;
-    private WebElementWrapper elementWrapper;
     private WebDriverWait wait;
 
-    public TransferBO(WebDriver driver, TransferPage transferPage) {
-        this.driver = driver;
+    public TransferBO(TransferPage transferPage) {
         this.transferPage = transferPage;
-        this.elementWrapper = new WebElementWrapper(driver);
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(DriverPool.getDriver(), Duration.ofSeconds(10));
     }
 
+    @Step("Login for transfer")
     public void login(TransferData data) {
-        elementWrapper.type(transferPage.getUsername(), data.getUsername());
-        elementWrapper.type(transferPage.getPassword(), data.getPassword());
-        elementWrapper.click(transferPage.getLoginBtn());
+        transferPage.getUsername().type(data.getUsername());
+        transferPage.getPassword().type(data.getPassword());
+        transferPage.getLoginBtn().click();
     }
-    
 
+    @Step("Process transfer and verify balance")
+    public boolean processTransferAndVerify(TransferData data) {
+        transferPage.getAccountsOverviewBtn().click();
+        
+        String firstAccountNum = transferPage.getfirstNumber().getText().trim();
+        double initialFirstBill = transferPage.getfirstBill().getNumericText();
 
-    public boolean processTransferAndVerify(TransferData data) throws InterruptedException {
-        elementWrapper.click(transferPage.getAccountsOverviewBtn());
+        String secondAccountNum = transferPage.getsecondNumber().getText().trim();
+        double initialSecondBill = transferPage.getsecondBill().getNumericText();
 
-
-        WebElement firstNumber = wait.until(ExpectedConditions.visibilityOf(transferPage.getfirstNumber()));
-        String firstAccountNum = firstNumber.getText().trim();
-        double initialFirstBill = elementWrapper.getNumericText(transferPage.getfirstBill());
-
-        WebElement secondNumber = wait.until(ExpectedConditions.visibilityOf(transferPage.getsecondNumber()));
-        String secondAccountNum = secondNumber.getText().trim();
-        double initialSecondBill = elementWrapper.getNumericText(transferPage.getsecondBill());
-
-
-        elementWrapper.click(transferPage.getTransferFunds());
-        wait.until(ExpectedConditions.visibilityOf(transferPage.getAmount()));
-        elementWrapper.type(transferPage.getAmount(), data.getValue());
+        transferPage.getTransferFunds().click();
+        transferPage.getAmount().type(data.getValue());
 
         double transferAmount = Double.parseDouble(data.getValue());
 
-        WebElement fromDropdownElement = wait.until(ExpectedConditions.elementToBeClickable(transferPage.getFromAccount()));
-        Select fromSelect = new Select(fromDropdownElement);
-        fromSelect.selectByVisibleText(firstAccountNum);
+        transferPage.getFromAccount().selectByVisibleText(firstAccountNum);
+        transferPage.getToAccount().selectByVisibleText(secondAccountNum);
 
-        WebElement toDropdownElement = wait.until(ExpectedConditions.elementToBeClickable(transferPage.getToAccount()));
-        Select toSelect = new Select(toDropdownElement);
-        toSelect.selectByVisibleText(secondAccountNum);
+        transferPage.getTransfer().click();
 
-        elementWrapper.click(transferPage.getTransfer());
+        transferPage.getAccountsOverviewBtn().click();
 
 
-        elementWrapper.click(transferPage.getAccountsOverviewBtn());
-
-
-        wait.until(ExpectedConditions.visibilityOf(transferPage.getfirstBill()));
-
-
-        double finalFirstBill = elementWrapper.getNumericText(transferPage.getfirstBill());
-        double finalSecondBill = elementWrapper.getNumericText(transferPage.getsecondBill());
-
+        double finalFirstBill = transferPage.getfirstBill().getNumericText();
+        double finalSecondBill = transferPage.getsecondBill().getNumericText();
 
         boolean isDebitCorrect = Math.abs(finalFirstBill - (initialFirstBill - transferAmount)) < 0.01;
         boolean isCreditCorrect = Math.abs(finalSecondBill - (initialSecondBill + transferAmount)) < 0.01;
 
         return isDebitCorrect && isCreditCorrect;
-    
     }
 }

@@ -1,51 +1,30 @@
 package aqa_control_work.ui;
 
-
 import aqa_control_work.business.TransferBO;
 import aqa_control_work.data.TransferData;
+import aqa_control_work.driver.DriverPool;
 import aqa_control_work.pages.TransferPage;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import base.BaseUITest;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import java.time.Duration;
+public class TransferUITest extends BaseUITest {
 
-public class TransferUITest {
-
-    private WebDriver driver;
     private TransferPage transferPage;
     private TransferBO transferBO;
 
-
     @BeforeMethod
-    public void setUp() {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.get("http://localhost:8080/parabank/index.htm");
-
-        transferPage = PageFactory.initElements(driver, TransferPage.class);
-        transferBO = new TransferBO(driver, transferPage);
-
+    public void initPageObjects() {
+        transferPage = new TransferPage(DriverPool.getDriver());
+        transferBO = new TransferBO(transferPage);
     }
 
     @Test
     public void fullTransferScenarioTest() throws InterruptedException {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
         TransferData validData = new TransferData("john", "demo", "100");
         transferBO.login(validData);
         boolean result = transferBO.processTransferAndVerify(validData);
         Assert.assertTrue(result);
-
-    }
-
-
-    @AfterMethod
-    public void tearDown() {
-        driver.quit();
     }
 }

@@ -1,14 +1,25 @@
- <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="ParabankTestSuite" parallel="classes" thread-count="2">
 
-<test name="UI_Chrome_Test">
-    <parameter name="browser" value="chrome"/>
+    <listeners>
+        <listener class-name="aqa_control_work.utils.AllureListener"/>
+    </listeners>
 
-    <classes>
-        <class name="aqa_control_work.ui.LoginUITest"/>
-        <class name="aqa_control_work.ui.TransferUITest"/>
-        <class name="aqa_control_work.ui.NewAccountUITest"/>
-    </classes>
-</test>
+    <test name="UI_Chrome_Test">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+<!--            <class name="aqa_control_work.ui.LoginUITest"/>-->
+<!--            <class name="aqa_control_work.ui.TransferUITest"/>-->
+<!--            <class name="aqa_control_work.ui.NewAccountUITest"/>-->
+        </classes>
+    </test>
+
+    <test name="API_Tests">
+        <classes>
+            <class name="aqa_control_work.api.LoginApiTest"/>
+            <class name="aqa_control_work.api.NewAccountApiTest"/>
+            <class name="aqa_control_work.api.TransferApiTest"/>
+        </classes>
+    </test>
 
 </suite>

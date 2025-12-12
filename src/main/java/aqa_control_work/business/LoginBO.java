@@ -1,9 +1,9 @@
 package aqa_control_work.business;
 
 import aqa_control_work.data.LoginData;
+import aqa_control_work.driver.DriverPool;
 import aqa_control_work.pages.LoginPage;
-import aqa_control_work.core.WebElementWrapper;
-import org.openqa.selenium.WebDriver;
+import io.qameta.allure.Step;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -11,33 +11,35 @@ import java.time.Duration;
 
 public class LoginBO {
 
-    private WebDriver driver;
     private LoginPage loginPage;
-    private WebElementWrapper elementWrapper;
     private WebDriverWait wait;
 
-    public LoginBO(WebDriver driver, LoginPage loginPage) {
-        this.driver = driver;
+    public LoginBO(LoginPage loginPage) {
         this.loginPage = loginPage;
-        this.elementWrapper = new WebElementWrapper(driver);
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        this.wait = new WebDriverWait(DriverPool.getDriver(), Duration.ofSeconds(5));
     }
 
+    @Step("Failed login attempt with username: {data.username}")
     public void fale_login(LoginData data) {
-        elementWrapper.type(loginPage.getUsername(), data.getUsername());
-        elementWrapper.type(loginPage.getPassword(), data.getPassword());
-        elementWrapper.click(loginPage.getLoginBtn());
+        loginPage.getUsername().type(data.getUsername());
+        loginPage.getPassword().type(data.getPassword());
+        loginPage.getLoginBtn().click();
+
         wait.until(ExpectedConditions.visibilityOf(loginPage.getErrorMsg()));
     }
 
+    @Step("Successful login with username: {data.username}")
     public void login(LoginData data) {
-        elementWrapper.type(loginPage.getUsername(), data.getUsername());
-        elementWrapper.type(loginPage.getPassword(), data.getPassword());
-        elementWrapper.click(loginPage.getLoginBtn());
+        loginPage.getUsername().type(data.getUsername());
+        loginPage.getPassword().type(data.getPassword());
+        loginPage.getLoginBtn().click();
+
         wait.until(ExpectedConditions.visibilityOf(loginPage.getLogoutBtn()));
     }
+
+    @Step("Logout")
     public void logout() {
-        elementWrapper.click(loginPage.getLogoutBtn());
+        loginPage.getLogoutBtn().click();
         wait.until(ExpectedConditions.visibilityOf(loginPage.getLoginBtn()));
     }
 }
