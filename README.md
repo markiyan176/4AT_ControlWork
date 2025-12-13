@@ -65,6 +65,40 @@ Steps:
 3. Verify successful creation and extract new_account_id.
 4. Send GET to retrieve the updated account list.
 5. Validate new_account_id is present in the list.
+
+
+### JMeter Test Scenarios
+### Scenario 1: Login Validation
+
+Steps:
+1. Configure HTTP Request Defaults with domain 127.0.0.1 and port 8080.
+2. Add Global Headers: Content-Type: application/json, Accept: application/json.
+3. Send GET /parabank/services/bank/login/john/demo.
+4. Assert response code 200.
+
+---
+
+### Scenario 2: Money Transfer Between Accounts
+
+Steps:
+1. Send GET /parabank/services/bank/login/john/demo and extract customerId via JSON Post Processor.
+2. Send GET /parabank/services/bank/customers/${customerId}/accounts and extract acc1 and acc2 IDs via JSON Post Processor.
+3. Send POST /parabank/services/bank/transfer?fromAccountId={acc1}&toAccountId={acc2}&amount=10.
+4. Assert response code 200.
+5. Assert response contains text "Successfully transferred".
+
+---
+
+### Scenario 3: Add New Account
+
+Steps:
+1. Send GET /parabank/services/bank/login/john/demo and extract customerId via JSON Post Processor.
+2. Send POST /parabank/services/bank/createAccount?customerId=${customerId}&newAccountType=1&fromAccountId=12345.
+3. Assert response code 200.
+
+---
+
+Runs the tests and generates the Allure report, which you can open in a browser to view the test results.
 ```bash
 mvn clean verify
 
