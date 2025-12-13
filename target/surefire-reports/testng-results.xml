@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="0" passed="0" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-12-13T03:49:42 EET" name="ParabankTestSuite" finished-at="2025-12-13T03:49:42 EET" duration-ms="178">
+    <groups>
+    </groups>
+    <test started-at="2025-12-13T03:49:42 EET" name="UI_Chrome_Test" finished-at="2025-12-13T03:49:42 EET" duration-ms="22">
+    </test> <!-- UI_Chrome_Test -->
+    <test started-at="2025-12-13T03:49:42 EET" name="API_Tests" finished-at="2025-12-13T03:49:42 EET" duration-ms="1">
+    </test> <!-- API_Tests -->
+  </suite> <!-- ParabankTestSuite -->
+</testng-results>

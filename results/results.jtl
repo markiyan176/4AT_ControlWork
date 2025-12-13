@@ -1,0 +1,7 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1765600557973,792,Login Request,200,,1. Login Scenario 1-1,text,true,,362,212,1,1,http://127.0.0.1:8080/parabank/services/bank/login/john/demo,784,0,26
+1765600558772,67,Login (Auth),200,,2. Create Account Scenario 2-1,text,true,,362,212,1,1,http://127.0.0.1:8080/parabank/services/bank/login/john/demo,67,0,1
+1765600558881,155,Create Account,200,,2. Create Account Scenario 2-1,text,true,,233,284,1,1,http://127.0.0.1:8080/parabank/services/bank/createAccount?customerId=12212&newAccountType=1&fromAccountId=12345,155,0,0
+1765600559041,29,Login (Auth),200,,3. Transfer Scenario 3-1,text,true,,362,212,1,1,http://127.0.0.1:8080/parabank/services/bank/login/john/demo,29,0,1
+1765600559071,44,Get Accounts,200,,3. Transfer Scenario 3-1,text,true,,3891,221,1,1,http://127.0.0.1:8080/parabank/services/bank/customers/12212/accounts,44,0,0
+1765600559119,88,Transfer Money,200,,3. Transfer Scenario 3-1,text,true,,220,273,1,1,http://127.0.0.1:8080/parabank/services/bank/transfer?fromAccountId=12345&toAccountId=12456&amount=10,88,0,0

@@ -12,8 +12,12 @@ public class LoginApiTest {
 
     @Test
     public void validLoginTest() {
+        LoginData invalidData = new LoginData("invalid", "invalid");
+        Response response = authService.login(invalidData);
+        Assert.assertEquals(response.getStatusCode(), 400);
+
         LoginData validData = new LoginData("john", "demo");
-        Response response = authService.login(validData);
+        response = authService.login(validData);
 
         Assert.assertEquals(response.getStatusCode(), 200);
         Assert.assertNotNull(response.jsonPath().get("id"));

@@ -1,0 +1,10 @@
+aqa_control_work\api\NewAccountApiTest.class
+dataproviders\TransferDataProvider.class
+aqa_control_work\ui\TransferUITest.class
+aqa_control_work\api\TransferApiTest.class
+base\BaseUITest.class
+aqa_control_work\api\LoginApiTest.class
+dataproviders\LoginDataProvider.class
+base\BaseApiTest.class
+aqa_control_work\ui\LoginUITest.class
+aqa_control_work\ui\NewAccountUITest.class

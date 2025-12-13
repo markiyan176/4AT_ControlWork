@@ -12,7 +12,9 @@ public class AllureListener implements ITestListener {
 
     @Override
     public void onTestFailure(ITestResult result) {
-        saveScreenshot(result.getName());
+        if (DriverPool.getDriver() != null) {
+            saveScreenshot(result.getName());
+        }
     }
 
     @Attachment(value = "Page screenshot", type = "image/png")

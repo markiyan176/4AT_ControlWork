@@ -8,9 +8,9 @@
     <test name="UI_Chrome_Test">
         <parameter name="browser" value="chrome"/>
         <classes>
-<!--            <class name="aqa_control_work.ui.LoginUITest"/>-->
-<!--            <class name="aqa_control_work.ui.TransferUITest"/>-->
-<!--            <class name="aqa_control_work.ui.NewAccountUITest"/>-->
+            <class name="aqa_control_work.ui.LoginUITest"/>
+            <class name="aqa_control_work.ui.TransferUITest"/>
+            <class name="aqa_control_work.ui.NewAccountUITest"/>
         </classes>
     </test>
 
